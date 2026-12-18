@@ -31,11 +31,13 @@ FROM eclipse-temurin:${JAVA_VERSION} AS secure-agent-graph
 
 ARG FUSEKI_DIR=/fuseki
 
+# Pebble is an unused service manager bundled in the base image; dumb-init starts the app.
 RUN apt-get update && \
     apt-get install -y --no-install-recommends dumb-init && \
     apt-get upgrade -y && \
     apt-get clean && \
-    rm -rf /var/lib/apt/lists/*
+    rm -rf /var/lib/apt/lists/* && \
+    rm -f /usr/bin/pebble
 
 WORKDIR $FUSEKI_DIR
 

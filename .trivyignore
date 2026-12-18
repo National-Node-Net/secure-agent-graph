@@ -7,3 +7,10 @@
 # needs Jena 6.2+, which rdf-pbac and jena-fuseki-kafka do not support yet.
 # Accepted risk until the Jena 6 upgrade - remove this entry when that lands.
 CVE-2026-43871
+
+# CVE-2026-48586 - Apache Thrift denial of service; fixed in libthrift 0.24.0.
+# Upgrading breaks persistent TDB2 writes with Jena 5.2.0
+# (TReadAppendFileTransport.getConfiguration throws NotImplementedException).
+# Keep libthrift 0.23.0 until the Jena/integration stack supports the fix; remove
+# this exception after that upgrade and validation of TDB2 read/write operations.
+CVE-2026-48586
